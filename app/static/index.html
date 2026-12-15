@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TeamSphere AI</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<header>
+    <h2>✦ TeamSphere <span>AI</span></h2>
+    <p id="who">Your team knowledge hub</p>
+</header>
+
+<main>
+
+<section class="hero">
+    <p>YOUR ORGANIZATION'S KNOWLEDGE HUB</p>
+    <h1>Find answers.<br>
+        <span>Move work forward.</span>
+    </h1>
+    <p>Upload documents and ask questions using AI.</p>
+</section>
+
+<section id="authPanel" class="panel">
+
+    <h2>Welcome to TeamSphere</h2>
+
+    <div id="loginForm">
+        <input id="loginEmail" placeholder="Email">
+        <input id="loginPassword" type="password"
+               placeholder="Password">
+
+        <button onclick="login()">Login</button>
+    </div>
+
+    <div id="registerForm" class="hidden">
+        <input id="regName" placeholder="Your name">
+        <input id="regEmail" placeholder="Email">
+        <input id="regPassword" type="password"
+               placeholder="Password">
+        <input id="regOrg" placeholder="Organization name">
+
+        <button onclick="register()">Create account</button>
+    </div>
+
+    <button class="secondary"
+            onclick="toggleRegister()">
+        Switch Login / Register
+    </button>
+
+    <p id="authMessage"></p>
+</section>
+
+
+<section id="workspace" class="hidden">
+
+    <div class="grid">
+
+        <div class="panel">
+            <h2>📁 Upload Documents</h2>
+
+            <input type="file" id="fileInput"
+                   accept=".pdf,.docx,.txt">
+
+            <button onclick="uploadFile()">
+                Upload Document
+            </button>
+
+            <p id="uploadMessage"></p>
+        </div>
+
+        <div class="panel">
+            <h2>📚 My Documents</h2>
+
+            <button onclick="loadDocuments()">
+                Refresh
+            </button>
+
+            <div id="documentList"></div>
+        </div>
+
+    </div>
+
+    <div class="panel chat">
+        <h2>✨ Ask TeamSphere AI</h2>
+
+        <div id="chatResult">
+            Your AI answer will appear here.
+        </div>
+
+        <input id="question"
+               placeholder="Ask a question about your documents">
+
+        <button onclick="askQuestion()">
+            Ask AI →
+        </button>
+    </div>
+
+    <button class="secondary" onclick="logout()">
+        Logout
+    </button>
+
+</section>
+
+</main>
+
+<script src="/static/app.js"></script>
+
+</body>
+</html>

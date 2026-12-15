@@ -1,0 +1,41 @@
+#This is your Docker Compose configuration file.
+#bruns FastAPI and MongoDB together.
+
+services:
+
+  mongodb:
+    image: mongo:7
+
+    ports:
+      - "27017:27017"
+
+    volumes:
+      - mongo_data:/data/db
+
+
+  app:
+    build: .
+
+    ports:
+      - "8000:8000"
+
+    env_file:
+      - .env
+
+    environment:
+      MONGO_URL: mongodb://mongodb:27017
+      CHROMA_PATH: /code/chroma_data
+      UPLOAD_DIR: /code/uploads
+
+    depends_on:
+      - mongodb
+
+    volumes:
+      - chroma_data:/code/chroma_data
+      - uploaded_files:/code/uploads
+
+
+volumes:
+  mongo_data:
+  chroma_data:
+  uploaded_files:
